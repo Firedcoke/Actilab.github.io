@@ -26,6 +26,10 @@ kramdown:
 
 permalink: /:title/
 
+# Posts carry forward dates (2026-12-18 to 2026-12-30); publish them as they are
+# rather than waiting for each date to arrive.
+future: true
+
 defaults:
   - scope:
       path: ""
