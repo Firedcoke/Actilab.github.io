@@ -1,0 +1,159 @@
+---
+layout: default
+title: Kits
+kicker: Digital kits
+description: Two tested downloads from the studio behind ActiLab - a sticker production pipeline that passes review, and a local-AI model library with an Obsidian vault.
+image: /assets/img/og-kits.png
+permalink: /kits/
+---
+<section class="page-head">
+  <div class="wrap">
+    <p class="kicker">Digital kits · built and tested here</p>
+    <h1 class="page-title">The parts after the idea</h1>
+    <p class="page-deck">
+      Two downloads from the studio behind this blog. One ships a sticker set through
+      platform review without hand-editing 24 files. The other keeps the models, the
+      prompts and the failures in one place you can search. Both are the actual scripts
+      and notes used here, not a course about them.
+    </p>
+    <p class="page-updated">Last updated 2026-12-18 · 2 kits · instant download · one-time price</p>
+  </div>
+</section>
+
+<div class="wrap kits">
+  <div class="kit-grid">
+
+    <article class="kit">
+      <a class="kit-art" href="#sticker-pipeline" aria-label="Kit 01: AI Sticker and Emoticon Production Pipeline">
+        <img src="{{ '/assets/img/kit-sticker-pipeline.png' | relative_url }}"
+             alt="Kit 01 cover: eight finished rabbit stickers on a transparency checkerboard beside the five pipeline stages and the price, 12 dollars"
+             width="1600" height="1000" loading="eager" decoding="async">
+      </a>
+      <div class="kit-body">
+        <div class="kit-top">
+          <span class="kit-num">Kit 01 · Stickers</span>
+          <span class="kit-price">$12<small>one-time</small></span>
+        </div>
+        <h2 class="kit-title" id="sticker-pipeline">AI Sticker &amp; Emoticon Production Pipeline</h2>
+        <p class="kit-desc">
+          24 drawings in, two store specs out. The background cut that keeps a white body
+          white, the de-halo that stops the glow on a dark theme, exact LINE and OGQ sizes,
+          animated APNG built from a single still, and a validator that fails the build
+          instead of the review.
+        </p>
+        <p class="kit-h">What is inside</p>
+        <ul class="kit-list">
+          <li>Border flood fill plus edge un-premultiply, so a white character stays whole and clean</li>
+          <li>Exact 370 × 320 (LINE) and 740 × 640 (Naver OGQ) output, with the 240 × 240 store card and 96 × 74 tab icon</li>
+          <li>Animated APNG from one drawing: twelve motions, ten frames, disposal 2, shared-palette size control</li>
+          <li><code>validate.py</code>: dimensions, transparent border, margin, interior integrity, file size, frame count, duplicate frames, flat-ZIP structure</li>
+          <li>The 12-Principle Prompt Pack: the generation-side decisions, each with the prompt block to paste</li>
+          <li>Four command-line scripts, six modules, editable presets, and a demo character to run it all today</li>
+        </ul>
+        <p class="kit-req">
+          Python 3.10+ with Pillow and numpy. No GPU, no API key, no account.<br>
+          Bring your own artwork: the kit ships the pipeline, not the drawings.
+        </p>
+        <div class="kit-actions">
+          <span class="kit-btn kit-btn--pending" aria-disabled="true">Checkout opening soon</span>
+          <a class="kit-btn kit-btn--ghost"
+             href="mailto:wingzz@naver.com?subject=ActiLab%20kit%2001%20-%20sticker%20pipeline%20(%2412)">Email about this kit →</a>
+        </div>
+        <p class="kit-note">Tested on a 24-pose set: 50 files checked, 0 failures. Animated set: ten distinct frames per sticker, 276–423 KB per file.</p>
+      </div>
+    </article>
+
+    <article class="kit">
+      <a class="kit-art" href="#creator-vault" aria-label="Kit 02: Local AI and Obsidian Creator Vault">
+        <img src="{{ '/assets/img/kit-obsidian-ai.png' | relative_url }}"
+             alt="Kit 02 cover: the shared model folder tree beside an Obsidian prompt note with its eight front-matter fields, price 9 dollars"
+             width="1600" height="1000" loading="eager" decoding="async">
+      </a>
+      <div class="kit-body">
+        <div class="kit-top">
+          <span class="kit-num">Kit 02 · Notebooks</span>
+          <span class="kit-price">$9<small>one-time</small></span>
+        </div>
+        <h2 class="kit-title" id="creator-vault">Local AI &amp; Obsidian Creator Vault</h2>
+        <p class="kit-desc">
+          One model library that ComfyUI and InvokeAI both read, so every checkpoint exists
+          once. Plus the Obsidian vault where the prompts, the projects and the failures live,
+          with the fields that make a prompt findable again six weeks later.
+        </p>
+        <p class="kit-h">What is inside</p>
+        <ul class="kit-list">
+          <li>One command creates the model library, writes <code>extra_model_paths.yaml</code>, and links InvokeAI to the same files</li>
+          <li>Junctions on Windows (no admin rights), symlinks on Linux and macOS; a dry run that prints the plan first</li>
+          <li><code>audit_library.py</code>: duplicate groups by size and head/tail hash, misfiled files, names that will mislead you</li>
+          <li>An Obsidian vault with six folders, five templates and four real prompt notes with their failures written down</li>
+          <li>The eight prompt fields, a project board with dates, a weekly review, and the delete rule that keeps it small</li>
+          <li>Nothing overwritten: a folder with files in it is reported, not merged</li>
+        </ul>
+        <p class="kit-req">
+          Python 3.10+ for the two scripts (standard library only). Obsidian 1.4+ for the vault.<br>
+          Dataview is optional; without it the index tells you the searches to type.
+        </p>
+        <div class="kit-actions">
+          <span class="kit-btn kit-btn--pending" aria-disabled="true">Checkout opening soon</span>
+          <a class="kit-btn kit-btn--ghost"
+             href="mailto:wingzz@naver.com?subject=ActiLab%20kit%2002%20-%20creator%20vault%20(%249)">Email about this kit →</a>
+        </div>
+        <p class="kit-note">No models are included. The library, the configs and the notes are; the weights are yours.</p>
+      </div>
+    </article>
+
+  </div>
+
+  <section class="kits-section" aria-labelledby="why-two">
+    <h2 id="why-two">Why these two, and not a bigger bundle</h2>
+    <p>
+      They are the same studio on two sides of one habit: make the thing, then write down
+      what it cost. The sticker kit is the shipping half, with the checks that decide whether
+      a set leaves the house. The vault is the remembering half, so the next set does not start
+      from a chat window. Each one stands alone, and neither needs the other to be useful.
+    </p>
+    <p>
+      What they deliberately do not do: generate art, upload for you, or promise approval.
+      Uploads change weekly and several sticker grids accept drag and drop only, so the last
+      step stays with a person. Everything before it is scripted.
+    </p>
+  </section>
+
+  <section class="kits-section" aria-labelledby="buying">
+    <h2 id="buying">Buying, licence, refunds</h2>
+    <div class="kits-cols">
+      <div class="kits-box">
+        <h3>Digital download</h3>
+        <p>One ZIP, delivered as a download. No physical item, no shipping, no account to create on this site.</p>
+      </div>
+      <div class="kits-box">
+        <h3>Licence</h3>
+        <p>Unlimited personal and commercial use, including client work. Reselling or redistributing the scripts themselves is not allowed. Artwork you process stays entirely yours.</p>
+      </div>
+      <div class="kits-box">
+        <h3>Refunds and support</h3>
+        <p>Digital downloads are not refundable once the link is used. If a script will not run on the version listed above, email and it gets fixed or refunded.</p>
+      </div>
+    </div>
+
+    <dl class="kits-faq">
+      <dt>Is the checkout live?</dt>
+      <dd>Not yet. The files are finished and the store page is being connected. The email button reaches me directly; write and you will hear the moment it opens.</dd>
+      <dt>Do I need a GPU?</dt>
+      <dd>No for either kit. The sticker pipeline is image processing on the CPU, and the model-library script only creates folders and config files.</dd>
+      <dt>Are the drawings or models included?</dt>
+      <dd>No. Kit 01 ships the pipeline and a demo character you can run immediately; kit 02 ships the library structure and the vault. The weights and the artwork are yours.</dd>
+      <dt>Will an update cost again?</dt>
+      <dd>No. Bug fixes are free; reply to the receipt and you get the new ZIP. Store specs change on their own schedule, which is why the sizes live in a JSON file you can edit.</dd>
+      <dt>Can I use these for client work?</dt>
+      <dd>Yes, for unlimited client sets and client vaults. The one limit is reselling or redistributing the kit itself.</dd>
+    </dl>
+
+    <p class="kit-callout">
+      <strong>Both kits come from work that shipped.</strong> The numbers on this page are from
+      this studio's own sets and libraries: the 50-file check, the 276–423 KB animated stickers,
+      the duplicate groups the audit found on a real drive. If something here stops being true,
+      the changelog in the ZIP says so.
+    </p>
+  </section>
+</div>
