@@ -4,6 +4,7 @@ title: "ComfyUI vs InvokeAI in 2026: Which Local AI Image Tool Should You Actual
 description: "Two open-source workbenches, two different definitions of a workflow. A hands-on comparison on 8, 12 and 16 GB cards, with a batch-generation table and a clear recommendation for each kind of user."
 date: 2026-12-17 11:30:00 +0900
 categories: ["Local AI", "Tools"]
+image: /assets/img/og-comfyui-vs-invokeai.png
 tags: ["comfyui", "invokeai", "vram", "batch-generation", "local-ai"]
 ---
 I install both of these on every machine I build, and I use them for different jobs in the same week. That sentence is the honest summary of this comparison, and it is also the one most articles refuse to write, because "use both" does not produce a clean headline.

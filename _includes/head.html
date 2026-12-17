@@ -7,6 +7,7 @@
   {%- assign full_title = site.title | append: " — " | append: site.tagline -%}
 {%- endif -%}
 {%- assign meta_desc = page.description | default: site.description -%}
+{%- assign og_image = page.image | default: "/assets/img/og-default.png" -%}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ full_title | escape }}</title>
@@ -20,6 +21,10 @@
 <meta property="og:title" content="{{ page.title | default: site.title | escape }}">
 <meta property="og:description" content="{{ meta_desc | strip_newlines | escape }}">
 <meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:image" content="{{ og_image | absolute_url }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ page.title | default: site.title | escape }}">
 <meta property="og:locale" content="en_US">
 {% if page.layout == "post" %}
 <meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">
@@ -29,6 +34,7 @@
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{ og_image | absolute_url }}">
 <meta name="twitter:title" content="{{ page.title | default: site.title | escape }}">
 <meta name="twitter:description" content="{{ meta_desc | strip_newlines | escape }}">
 
@@ -47,6 +53,7 @@
   "dateModified": "{{ page.last_modified_at | default: page.date | date_to_xmlschema }}",
   "author": { "@type": "Organization", "name": {{ site.author | jsonify }}, "url": {{ site.url | jsonify }} },
   "publisher": { "@type": "Organization", "name": {{ site.author | jsonify }} },
+  "image": {{ og_image | absolute_url | jsonify }},
   "mainEntityOfPage": { "@type": "WebPage", "@id": {{ page.url | absolute_url | jsonify }} },
   "articleSection": {{ page.categories | first | jsonify }},
   "inLanguage": "en"
