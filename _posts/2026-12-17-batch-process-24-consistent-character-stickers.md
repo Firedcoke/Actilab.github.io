@@ -190,4 +190,4 @@ A third, smaller one: full-width characters in English metadata. A long dash pas
 
 Twenty-four stickers, one character, no halos, no rejected files. The first set takes a day to build the pipeline. The fourth takes twenty minutes — and that gap is the entire reason to treat this as an engineering problem instead of an art problem.
 
-If you are choosing the tool that generates these batches, the generation side of this pipeline runs in ComfyUI driven by a Python loop; the reasoning behind that choice, and when InvokeAI is the better fit, is in [the ComfyUI vs InvokeAI comparison](/comfyui-vs-invokeai-2026/).
+If you are choosing the tool that generates these batches, the generation side of this pipeline runs in ComfyUI driven by a Python loop; the reasoning behind that choice, and when InvokeAI is the better fit, is in [the ComfyUI vs InvokeAI comparison]({{ '/comfyui-vs-invokeai-2026/' | relative_url }}).

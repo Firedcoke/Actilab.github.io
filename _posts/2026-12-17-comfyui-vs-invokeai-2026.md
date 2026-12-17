@@ -104,7 +104,7 @@ Twenty-four stickers become a script that runs while I do something else. It als
 
 For a fixed recipe with one changing variable, InvokeAI's form-and-loop approach is genuinely nicer. For a batch where each item also needs per-item decisions — this pose at 832×704, that one mirrored, this one regenerated with a different seed — the external script wins, and that is ComfyUI's home turf.
 
-The full pipeline I use for a 24-sticker set, including background removal and spec validation, is written up in [the sticker batch article](/batch-process-24-consistent-character-stickers/).
+The full pipeline I use for a 24-sticker set, including background removal and spec validation, is written up in [the sticker batch article]({{ '/batch-process-24-consistent-character-stickers/' | relative_url }}).
 
 ## Extensions, breakage, and the night before a deadline
 

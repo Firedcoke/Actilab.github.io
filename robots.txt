@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://firedcoke.github.io/sitemap.xml
+Sitemap: https://firedcoke.github.io/Actilab.github.io/sitemap.xml

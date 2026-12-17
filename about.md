@@ -25,7 +25,7 @@ If a claim on this site has not been run on my own machine, it is marked as seco
 
 ## What this site is not
 
-It is not a news feed. It is not a place to read the same ten "best AI tools" listicles with different stock photos. It is not sponsored content — no company pays for a recommendation, and the few links that do earn a commission are labelled as such in the article and in the [disclosure](/privacy-policy/#affiliate).
+It is not a news feed. It is not a place to read the same ten "best AI tools" listicles with different stock photos. It is not sponsored content — no company pays for a recommendation, and the few links that do earn a commission are labelled as such in the article and in the [disclosure]({{ '/privacy-policy/' | relative_url }}#affiliate).
 
 ## The commercial side, stated plainly
 
@@ -35,4 +35,4 @@ ACTIVICTORY is a registered business, running since 2018, working in design and 
 
 Corrections are genuinely welcome, especially about model behaviour that changes between versions. The fastest route is email: **wingzz@naver.com**. You can also find me on GitHub as [@Firedcoke](https://github.com/Firedcoke), where the scripts behind these articles usually end up.
 
-*Read the [privacy policy](/privacy-policy/) or browse the [articles](/#posts).*
+*Read the [privacy policy]({{ '/privacy-policy/' | relative_url }}) or browse the [articles]({{ '/' | relative_url }}#posts).*
