@@ -137,8 +137,8 @@ That split costs me about $25 a month, keeps the hard problems on a frontier mod
 
 Ready to price your own setup:
 
-- [Grok Build (Cursor) - Check Current Pricing](#affiliate-placeholder)
-- [Windsurf / Devin Desktop - Check Current Pricing](#affiliate-placeholder)
-- [Ollama - Download and Run Locally](#affiliate-placeholder)
+- [Grok Build (Cursor)](https://cursor.com/) - plans and the model credit
+- [Windsurf / Devin Desktop](https://windsurf.com/) - plans and what each one includes
+- [Ollama](https://ollama.com/) - download it and run a model locally
 
 Plan prices and API rates were read from the vendors' own pages on 17 and 18 December 2026; the timings and turn counts are from three weeks on the same three projects. Both paid tools changed their plans twice in 2026, so check the live page before you commit to a year.

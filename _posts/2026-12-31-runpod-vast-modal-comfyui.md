@@ -151,8 +151,8 @@ Three crossovers fall out of that table, and they are the practical content of t
 
 Ready to price your own batch:
 
-- [RunPod - Check Current Pricing](#affiliate-placeholder)
-- [Vast.ai - Check Current Pricing](#affiliate-placeholder)
-- [Modal - Check Current Pricing](#affiliate-placeholder)
+- [RunPod pricing](https://www.runpod.io/pricing) - GPU hours and network volume storage
+- [Vast.ai pricing](https://vast.ai/pricing) - host rates, so read the storage line before you rent
+- [Modal pricing](https://modal.com/pricing) - per-second compute and the free credit
 
 Every number here was read on 17 or 18 December 2026 from the providers' own pricing pages and billing docs, and the timings come from five runs per provider on one workflow file. Prices move monthly; the method does not.
