@@ -1,6 +1,6 @@
 ---
 layout: page
-title: Privacy Policy &amp; Disclosure
+title: Privacy Policy & Disclosure
 kicker: Legal
 description: How ActiLab handles data, cookies, advertising and affiliate links, and what you can ask us to do with the information we hold.
 permalink: /privacy-policy/
