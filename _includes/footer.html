@@ -1,0 +1,28 @@
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <a class="brand brand-sm" href="{{ '/' | relative_url }}">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="18" height="18" fill="none" aria-hidden="true">
+            <path d="M7 25 16 6l9 19h-5.6l-3.4-8-3.4 8z" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-name">ActiLab</span>
+      </a>
+      <p class="footer-tagline">{{ site.tagline }}</p>
+      <p class="footer-note">Written and tested by {{ site.author }}, a one-person design &amp; e-commerce studio since 2018.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="{{ '/' | relative_url }}#posts">Articles</a>
+      <a href="{{ '/about/' | relative_url }}">About</a>
+      <a href="{{ '/contact/' | relative_url }}">Contact</a>
+      <a href="{{ '/privacy-policy/' | relative_url }}">Privacy &amp; Disclosure</a>
+      <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+      <a href="{{ site.github_url }}" rel="me noopener">GitHub</a>
+    </nav>
+  </div>
+  <div class="wrap footer-legal">
+    <p>© {{ site.time | date: "%Y" }} {{ site.author }}. All rights reserved.</p>
+    <p class="footer-disclosure">Some links on this site are affiliate links. If you buy through them, we may earn a commission at no extra cost to you. <a href="{{ '/privacy-policy/' | relative_url }}#affiliate">Details</a>.</p>
+  </div>
+</footer>

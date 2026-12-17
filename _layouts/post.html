@@ -1,0 +1,58 @@
+---
+layout: default
+---
+{% assign words = content | strip_html | number_of_words %}
+{% assign minutes = words | divided_by: 220 | plus: 1 %}
+
+<article class="post">
+  <header class="post-head">
+    <div class="wrap wrap-narrow">
+      <div class="post-kicker">
+        {% for cat in page.categories %}<span class="chip chip-static">{{ cat }}</span>{% endfor %}
+        <span class="kicker-dot">·</span>
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+        <span class="kicker-dot">·</span>
+        <span>{{ minutes }} min read</span>
+      </div>
+      <h1 class="post-title">{{ page.title }}</h1>
+      {% if page.description %}<p class="post-deck">{{ page.description }}</p>{% endif %}
+      <div class="post-byline">
+        <span class="byline-avatar" aria-hidden="true">A</span>
+        <span class="byline-text"><strong>{{ site.author }}</strong> — one-person studio. Everything here was run on my own hardware before it was written down.</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap wrap-narrow">
+    <div class="prose">
+      {{ content }}
+    </div>
+
+    <aside class="post-end">
+      {% if page.tags %}
+      <ul class="tag-list" aria-label="Tags">
+        {% for tag in page.tags %}<li>{{ tag }}</li>{% endfor %}
+      </ul>
+      {% endif %}
+      <p class="post-disclosure">
+        <strong>Disclosure:</strong> this article may contain affiliate links. If you buy something through one, ActiLab may earn a commission at no extra cost to you. Recommendations are based on hardware and software we actually run. See the <a href="{{ '/privacy-policy/' | relative_url }}#affiliate">full disclosure</a>.
+      </p>
+    </aside>
+
+    {% assign others = site.posts | where_exp: "p", "p.url != page.url" %}
+    {% if others.size > 0 %}
+    <section class="read-next" aria-labelledby="read-next-heading">
+      <h2 id="read-next-heading" class="section-label">Read next</h2>
+      <div class="read-next-grid">
+        {% for p in others limit: 2 %}
+        <a class="mini-card" href="{{ p.url | relative_url }}">
+          <span class="mini-card-cats">{{ p.categories | join: " · " }}</span>
+          <span class="mini-card-title">{{ p.title }}</span>
+          <span class="mini-card-meta">{{ p.date | date: "%b %-d, %Y" }}</span>
+        </a>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+  </div>
+</article>

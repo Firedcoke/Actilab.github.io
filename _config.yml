@@ -1,0 +1,42 @@
+# ActiLab — site configuration
+# Built natively by GitHub Pages (no Actions, no unsupported plugins).
+
+title: ActiLab
+tagline: Practical Guides on Local AI, Creator Workflows & Digital Tools
+description: >-
+  Hands-on guides to local AI image generation, batch automation and the digital
+  tools a one-person studio actually runs on. Tested on real hardware, with
+  specs, scripts and the failures kept in.
+
+url: https://firedcoke.github.io
+baseurl: ""
+
+author: ACTIVICTORY
+author_handle: Firedcoke
+email: wingzz@naver.com
+github_url: https://github.com/Firedcoke
+lang: en
+timezone: Asia/Seoul
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+  syntax_highlighter: rouge
+
+permalink: /:title/
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+
+# Files that should not be published
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .gitignore

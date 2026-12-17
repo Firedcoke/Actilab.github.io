@@ -1,0 +1,123 @@
+---
+layout: default
+---
+{% assign n_localai = site.categories["Local AI"] | size | default: 0 %}
+{% assign n_workflows = site.categories["Workflows"] | size | default: 0 %}
+{% assign n_tools = site.categories["Tools"] | size | default: 0 %}
+
+<section class="hero">
+  <div class="wrap">
+    <p class="kicker">ActiLab · Field notes from a one-person studio</p>
+    <h1>Practical guides for people who build with <em>local AI</em>.</h1>
+    <p class="lede">
+      No benchmark theatre and no affiliate-first listicles. Every guide here comes from work
+      that actually shipped: images generated on a 16&nbsp;GB card, sticker sets pushed through
+      platform review, files organised by scripts that run at 2&nbsp;a.m. If a step failed
+      the first three times, the failure is in the article too.
+    </p>
+    <ul class="hero-points">
+      <li>Local AI &amp; image generation</li>
+      <li>Batch automation</li>
+      <li>Creator tooling</li>
+      <li>Specs, scripts, checklists</li>
+    </ul>
+  </div>
+</section>
+
+<div class="wrap">
+  <span class="anchor" id="local-ai" aria-hidden="true"></span>
+  <span class="anchor" id="workflows" aria-hidden="true"></span>
+  <span class="anchor" id="tools" aria-hidden="true"></span>
+  <div class="filters" role="group" aria-label="Filter articles by topic">
+    <span class="filters-label">Filter</span>
+    <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All <span class="count">{{ site.posts.size }}</span></button>
+    <button class="filter-btn" type="button" data-filter="local-ai" aria-pressed="false">Local AI <span class="count">{{ n_localai }}</span></button>
+    <button class="filter-btn" type="button" data-filter="workflows" aria-pressed="false">Workflows <span class="count">{{ n_workflows }}</span></button>
+    <button class="filter-btn" type="button" data-filter="tools" aria-pressed="false">Tools <span class="count">{{ n_tools }}</span></button>
+  </div>
+
+  <section id="posts" aria-labelledby="posts-heading">
+    <h2 id="posts-heading" class="section-label">Latest articles</h2>
+    {% if site.posts.size == 0 %}
+      <p>The first articles are being written. Check back shortly.</p>
+    {% endif %}
+    <div class="post-grid" id="post-grid">
+      {% for post in site.posts %}
+      {% assign words = post.content | strip_html | number_of_words %}
+      {% assign minutes = words | divided_by: 220 | plus: 1 %}
+      <article class="card{% for c in post.categories %} cat-{{ c | slugify }}{% endfor %}">
+        <a class="card-link" href="{{ post.url | relative_url }}">
+          <div class="card-art" aria-hidden="true">
+            <span class="card-index">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+            <span class="card-rule"></span>
+          </div>
+          <div class="card-body">
+            <div class="card-cats">
+              {% for c in post.categories %}<span class="chip">{{ c }}</span>{% endfor %}
+            </div>
+            <h3 class="card-title">{{ post.title }}</h3>
+            <p class="card-desc">{{ post.description | default: post.excerpt | strip_html | truncate: 150 }}</p>
+            <div class="card-foot">
+              <span>{{ post.date | date: "%b %-d, %Y" }} · {{ minutes }} min</span>
+              <span class="card-more">Read →</span>
+            </div>
+          </div>
+        </a>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="topics" aria-labelledby="topics-heading">
+    <h2 id="topics-heading" class="section-label">What you will find here</h2>
+    <div class="topic-grid">
+      <div class="topic">
+        <span class="topic-num">01 — Local AI</span>
+        <h3>Image generation on your own hardware</h3>
+        <p>ComfyUI and InvokeAI compared from actual use, VRAM budgets by card size, model folder layouts that survive a reinstall, and the settings that stop an out-of-memory crash.</p>
+      </div>
+      <div class="topic">
+        <span class="topic-num">02 — Workflows</span>
+        <h3>Batch pipelines instead of one-off clicks</h3>
+        <p>Turning a single good result into 24 consistent assets: reference sheets, pose lists, background removal, spec validation and packaging that passes review the first time.</p>
+      </div>
+      <div class="topic">
+        <span class="topic-num">03 — Tools</span>
+        <h3>The stack a solo operator can actually run</h3>
+        <p>Static sites, notes, storage and automation that cost little, break rarely and keep working when there is no team to call.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+(function () {
+  var grid = document.getElementById('post-grid');
+  if (!grid) return;
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('.filter-btn'));
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.card'));
+
+  function apply(filter, reflectHash) {
+    cards.forEach(function (card) {
+      var match = filter === 'all' || card.classList.contains('cat-' + filter);
+      card.classList.toggle('is-hidden', !match);
+    });
+    buttons.forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.filter === filter));
+    });
+    if (reflectHash) {
+      var url = window.location.pathname + window.location.search;
+      history.replaceState(null, '', filter === 'all' ? url : '#' + filter);
+    }
+  }
+
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () { apply(b.dataset.filter, true); });
+  });
+
+  var hash = window.location.hash.replace('#', '');
+  if (hash && document.querySelector('.filter-btn[data-filter="' + hash + '"]')) {
+    apply(hash, false);
+  }
+})();
+</script>

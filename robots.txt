@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://firedcoke.github.io/sitemap.xml
