@@ -5,6 +5,9 @@ description: "Two open-source workbenches, two different definitions of a workfl
 date: 2026-12-17 11:30:00 +0900
 categories: ["Local AI", "Tools"]
 image: /assets/img/og-comfyui-vs-invokeai.png
+hero_image: /assets/img/posts/hero-comfyui-invokeai.png
+hero_alt: "A ComfyUI node graph on the left and an InvokeAI project window with a sticker canvas on the right"
+hero_caption: "Two tools, two ideas of a workflow: one wired by hand, one packaged in a project."
 tags: ["comfyui", "invokeai", "vram", "batch-generation", "local-ai"]
 ---
 I install both of these on every machine I build, and I use them for different jobs in the same week. That sentence is the honest summary of this comparison, and it is also the one most articles refuse to write, because "use both" does not produce a clean headline.
@@ -27,6 +30,11 @@ Models used: SDXL (base and a couple of community checkpoints), Flux dev in fp8 
 ## Two definitions of "a workflow"
 
 This is the part that decides everything else.
+
+<figure class="figure-wide">
+  <img src="{{ '/assets/img/posts/comfyui-vs-invokeai-architecture.png' | relative_url }}" alt="Side-by-side diagram: ComfyUI drawn as a node graph from checkpoint loader to save image, and InvokeAI drawn as a project window with a canvas, boards and a model list" width="1600" height="1050" loading="lazy" decoding="async">
+  <figcaption><strong>Two definitions of one workflow.</strong> On the left, the pipeline <em>is</em> the graph: five nodes, one JSON file, and a copy of the graph baked into every PNG it saves. On the right the same six steps live inside a project that also holds the canvas, the boards and the model library.</figcaption>
+</figure>
 
 **In ComfyUI**, a workflow *is* the graph. You build it from nodes — checkpoint loader, prompt encoders, sampler, VAE decode, save — and you save it as JSON. The portable trick that makes ComfyUI workflows spread so easily is that the graph is embedded in the PNG you generate. Drag that PNG back onto the canvas and the entire graph comes back with every value in place. Send someone the image and you have sent them the recipe.
 
@@ -64,6 +72,11 @@ mklink /J "C:\Users\me\invokeai\models\stable-diffusion" "D:\AI\models\checkpoin
 
 One library, two tools, one bill for disk space.
 
+<figure class="figure-wide">
+  <img src="{{ '/assets/img/posts/shared-models-folder-tree.png' | relative_url }}" alt="Diagram of a single D:/AI/models folder tree feeding ComfyUI through extra_model_paths.yaml and InvokeAI through a directory junction" width="1600" height="980" loading="lazy" decoding="async">
+  <figcaption><strong>One library, two readers.</strong> The yaml is read at launch and lives outside the app folder, so updates cannot overwrite it; the junction is a filesystem pointer, so InvokeAI sees the same checkpoints without a second 40 GB copy.</figcaption>
+</figure>
+
 ## VRAM: what 8, 12 and 16 GB actually gets you
 
 The internet's VRAM advice is usually "buy more". Here is the behaviour instead, which is more useful when you already own the card.
@@ -73,6 +86,11 @@ The internet's VRAM advice is usually "buy more". Here is the behaviour instead,
 | 8 GB | Works, ~4–6 s/step with tiled VAE | Needs GGUF Q4, or fp8 with heavy offload at 3–5× the time | Usable for SDXL. Flux is technically possible and practically painful. |
 | 12 GB | Comfortable, can keep two SDXL checkpoints warm | fp8 runs without offload in most graphs; long batch runs hit the ceiling | The sane budget point in 2026. |
 | 16 GB | Headroom for ControlNet plus an upscaler in the same graph | fp8 with room for a LoRA and a detail pass | Where "just run it" starts being true. |
+
+<figure class="figure-wide">
+  <img src="{{ '/assets/img/posts/vram-comparison-chart.png' | relative_url }}" alt="Bar chart comparing the 6.9 GB SDXL and 11.9 GB Flux fp8 footprints against 8, 12 and 16 GB cards, with the overflow on an 8 GB card hatched as memory offloaded every step" width="1600" height="1000" loading="lazy" decoding="async">
+  <figcaption><strong>Model footprints against the cards.</strong> Filled bars are what stays in VRAM; the hatched section on an 8 GB card is the part that gets shuttled to system RAM on every step, which is where the three-to-five-times slowdown actually comes from. The 12 GB column is the first one where both bars fit without any hatching.</figcaption>
+</figure>
 
 The differences between the tools at each tier:
 

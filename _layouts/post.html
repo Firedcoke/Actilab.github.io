@@ -23,6 +23,17 @@ layout: default
     </div>
   </header>
 
+  {% if page.hero_image or page.image %}
+  <figure class="post-hero">
+    <div class="wrap">
+      <img src="{{ page.hero_image | default: page.image | relative_url }}"
+           alt="{{ page.hero_alt | default: page.title | escape }}"
+           width="1600" height="700" decoding="async">
+      {% if page.hero_caption %}<figcaption>{{ page.hero_caption }}</figcaption>{% endif %}
+    </div>
+  </figure>
+  {% endif %}
+
   <div class="wrap wrap-narrow">
     <div class="prose">
       {{ content }}

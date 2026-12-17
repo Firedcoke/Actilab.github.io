@@ -5,6 +5,9 @@ description: "Making one cute sticker is easy. Shipping 24 that read as the same
 date: 2026-12-17 10:00:00 +0900
 categories: ["Workflows", "Tools"]
 image: /assets/img/og-character-stickers.png
+hero_image: /assets/img/posts/hero-character-stickers.png
+hero_alt: "A grid of 24 banana character stickers in different poses on a transparent checkerboard"
+hero_caption: "One character, twenty-four moods — the finished set, straight out of the pipeline."
 tags: ["stickers", "batch-processing", "background-removal", "apng", "python"]
 ---
 A sticker set is 24 drawings of one character in 24 moods. Do it by hand and it takes a month. Do it with AI and you get 24 different characters wearing the same prompt, three of them with an extra finger, and every second image surrounded by a faint white halo that looks like dirt on the chat screen.
@@ -12,6 +15,11 @@ A sticker set is 24 drawings of one character in 24 moods. Do it by hand and it 
 I have shipped several of these sets through platform review, including animated ones, and the lesson that took longest to learn was this: **the model is not the hard part.** The hard part is the pipeline around it — locking the character, cutting the background without eating the character's belly, and validating that 24 files are exactly the size the platform asked for. Fix the pipeline once and a new set takes about twenty minutes.
 
 Here is that pipeline, in the order it runs.
+
+<figure class="figure-wide">
+  <img src="{{ '/assets/img/posts/sticker-pipeline-overview.png' | relative_url }}" alt="Five-stage diagram: base reference, 24 pose generation, border flood-fill plus de-halo, spec validation, and a flat 26-file ZIP, with a loop back from validation to generation" width="1600" height="740" loading="lazy" decoding="async">
+  <figcaption><strong>The whole job, end to end.</strong> Five stages, one loop: when the validator fails a pose you regenerate that pose, not the set. Everything before step 3 is a model problem; everything after it is a script problem.</figcaption>
+</figure>
 
 ## 1. Read the spec before you generate anything
 
@@ -28,7 +36,12 @@ A working table, as of late 2026 — always confirm against the platform's own c
 | Other stores | 740 × 640 px, PNG, 24 per set | e.g. OGQ; the same artwork, a different canvas |
 | File size | Often ≤ 1 MB per file, sometimes ≤ 500 KB | Animated frames are the ones that get heavy |
 
-Two things this table hides. First, a 370×320 canvas and a 740×640 canvas are not the same aspect ratio, so the character needs margins that survive both. Second, "transparent" means the alpha channel is genuinely transparent at the corners, not "mostly white background".
+<figure class="figure-wide">
+  <img src="{{ '/assets/img/posts/sticker-specs-comparison.png' | relative_url }}" alt="Three spec cards drawn to the same scale: LINE static 370 by 320, LINE animated 320 by 270, and OGQ 740 by 640, each with format, frame and file details" width="1600" height="940" loading="lazy" decoding="async">
+  <figcaption><strong>Three canvases, drawn to the same scale.</strong> The character is the same in all three frames; what changes is how much canvas sits around it. Draw the art once at the largest size and derive the smaller canvases from it — never generate per store.</figcaption>
+</figure>
+
+Two things this table hides. First, a 370×320 canvas and the 740×640 OGQ canvas share the same ratio, but the animated 320×270 frame is slightly wider — so the character needs margins that survive both. Second, "transparent" means the alpha channel is genuinely transparent at the corners, not "mostly white background".
 
 Decide the spec for **every** store you plan to submit to before generating, then generate once at a generous size and derive the rest. Generating separately per store is how consistency dies.
 
@@ -72,6 +85,11 @@ Generate one image per pose, not one batch of 24. Batched generation makes the m
 - If your tool has a variation or batch seed mode, do not use it inside a set.
 
 Then look at the set as a contact sheet before touching any pixel. Regenerate outliers now; it is much cheaper than at step 7.
+
+<figure class="figure-wide">
+  <img src="{{ '/assets/img/posts/sticker-sheet-example.png' | relative_url }}" alt="A 6 by 4 contact sheet of 24 transparent banana stickers numbered 01 to 24 on a checkerboard" width="2200" height="1620" loading="lazy" decoding="async">
+  <figcaption><strong>The contact sheet this pipeline produces.</strong> Twenty-four poses, one character, transparent corners, and a number on every file so a failed pose can be named instead of described. Review the sheet at this size before any pixel work: an outlier silhouette or a repeated one is obvious here, and regenerating it costs one job instead of a rebuilt set.</figcaption>
+</figure>
 
 ## 5. Cut the background with a border flood fill
 
