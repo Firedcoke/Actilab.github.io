@@ -49,7 +49,7 @@ The last line is the one people misread. Gumroad has no monthly fee, and 10% of 
 
 **The newsletter is free until it is not.** Buttondown charges nothing for the first 100 subscribers, with sending from a custom domain and a hosted archive included. At 101 subscribers it becomes $9 a month, and that $9 does not fit under a $20 ceiling with Canva in it. More on that below, because this is exactly where a lean stack breaks.
 
-**Payments take a cut instead of a fee.** Gumroad charges 10% plus $0.50 per direct sale, plus card processing of 2.9% plus $0.30, and 30% for sales it finds for you. On a $9 sale that is about $2.06 all in, and I keep $6.94. On a $49 template it is $7.12 and I keep $41.88. There is no monthly cost, which means a month with no sales costs nothing.
+**Payments take a cut instead of a fee.** Gumroad charges 10% plus $0.50 per direct sale, plus card processing of 2.9% plus $0.30, and 30% for sales it finds for you. On a $9 sale that is about $1.96 all in, and I keep $7.04. On a $49 template it is $7.12 and I keep $41.88. There is no monthly cost, which means a month with no sales costs nothing.
 
 ## The stack, as a system
 
