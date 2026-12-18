@@ -509,10 +509,13 @@ a:hover { color: var(--accent); }
 }
 .kit-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; }
 .kit-list li {
-  display: grid; grid-template-columns: 16px 1fr; gap: 7px;
+  position: relative; padding-left: 23px;
   font-size: .915rem; line-height: 1.5; color: var(--ink-soft);
 }
-.kit-list li::before { content: "\2192"; color: var(--accent); font-size: .82em; line-height: 1.7; }
+.kit-list li::before {
+  content: "\2192"; position: absolute; left: 0; top: 0;
+  color: var(--accent); font-size: .82em; line-height: 1.7;
+}
 .kit-req {
   margin: 0; padding-top: 12px; border-top: 1px solid var(--line);
   font-size: .83rem; line-height: 1.55; color: var(--muted);
