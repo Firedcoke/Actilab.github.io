@@ -26,6 +26,10 @@ The usual failure: flood-fill from the border eats into a white character, or le
 
 One run produces LINE size (370 × 320) and Naver OGQ size (740 × 640), plus the 240 × 240 store card and the 96 × 74 tab icon. No resizing by hand, no "close enough" exports.
 
+<video controls playsinline preload="metadata" style="width:100%;border-radius:12px;" src="{{ '/assets/videos/actilab-sticker-24-demo.mp4' | relative_url }}"></video>
+
+Here is all 24 finished stickers from Kit 01's demo set in one clip:
+
 ## Animated APNG from a single still
 
 Twelve motions, ten frames, built from one drawing — with disposal handling and shared-palette size control so the files stay inside store limits. On our test set, animated stickers landed at 276–423 KB per file.
