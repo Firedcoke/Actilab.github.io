@@ -142,3 +142,5 @@ The trade against Obsidian Sync at $4 a month is not really about money: Sync gi
 5. Put the drill in the calendar for the last Sunday of February, May, August and November.
 
 The backup that matters is not the one that runs. It is the one you have watched put a deleted note back. Everything above is just scaffolding around that twenty-minute test.
+
+<p class="callout"><strong>The backup habit, already wired into a vault:</strong> the <a href="https://wingzz.gumroad.com/l/creator-vault">Local AI &amp; Obsidian Creator Vault ($9)</a> includes the daily backup snippet, the vault template it protects, the eight prompt fields and the two scripts that keep one model library shared between ComfyUI and InvokeAI. It does not include a sync service or any models, so the restore drill is still yours to run. Add the <a href="https://wingzz.gumroad.com/l/sticker-pipeline">AI Sticker &amp; Emoticon Production Pipeline ($12)</a> for the sticker build scripts, or take both as the <a href="https://wingzz.gumroad.com/l/creator-complete-bundle">ActiLab Creator Complete Bundle for $18</a>.</p>

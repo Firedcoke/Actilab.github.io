@@ -132,3 +132,5 @@ If you are rebuilding, this is the order that worked:
 The test at the end is simple: can you explain every folder, every field and every plugin in one sentence each? If not, the vault is describing a system you are not using.
 
 Mine now: five folders, nine plugins, one template, 1,842 notes, and no update in the last nine months that cost me an evening. That is the whole pitch.
+
+<p class="callout"><strong>If you would rather open a working vault than rebuild the folders by hand:</strong> the <a href="https://wingzz.gumroad.com/l/creator-vault">Local AI &amp; Obsidian Creator Vault ($9)</a> ships an Obsidian vault template with seven numbered folders, five templates, a daily note setup and the core plugins already configured. It also includes the two Python scripts that keep one model library shared between ComfyUI and InvokeAI. The <a href="https://wingzz.gumroad.com/l/creator-complete-bundle">ActiLab Creator Complete Bundle ($18)</a> adds the sticker pipeline kit ($12) for $3 less than the two kits separately.</p>
