@@ -35,17 +35,17 @@ LINE's formula is not 50 percent of the sticker price. It is (sales minus the pl
 
 The fee depends on where the purchase happens. Google Play and LINE STORE are listed at 30 percent. The Apple App Store is 30 percent for purchases made outside Japan and Taiwan, but 26 percent for purchases in Japan from 1 January 2026 (and in Taiwan from 1 November 2026). So a Japanese iPhone buyer is worth slightly more to you than a Japanese Android buyer.
 
-LINE lists five set prices, from ¥120 to ¥610. Here is what a creator receives per set before withholding and transfer fees:
+LINE lists five set prices, from ¥190 to ¥610 (the lowest static-set price rose from ¥120 to ¥190 on 1 July 2026, and the ¥190 tier is for static stickers only). Here is what a creator receives per set, rounded to the nearest yen, before withholding and transfer fees:
 
 | Set price | Creator share at 30% store fee | Creator share at Apple Japan 26% |
 | --- | --- | --- |
-| ¥120 | ¥42 | ¥44 |
+| ¥190 | ¥67 | ¥70 |
 | ¥250 | ¥88 | ¥93 |
 | ¥370 | ¥130 | ¥137 |
 | ¥490 | ¥172 | ¥181 |
 | ¥610 | ¥214 | ¥226 |
 
-At the ¥120 price, a set sold in Japan returns roughly 42 yen, about 26 cents at ¥161 to the dollar. That is the honest number behind every "LINE stickers pay 50 percent" headline: it is 50 percent of what remains after 30 percent is gone.
+At the ¥190 price, a set sold in Japan returns ¥66.50, about 41 cents at ¥161 to the dollar. That is the honest number behind every "LINE stickers pay 50 percent" headline: it is 50 percent of what remains after 30 percent is gone.
 
 There is one more LINE payment stream: LINE Stickers Premium. Since 1 July 2026 the terms calculate the premium share as the number of subscribers who used your content, multiplied by ¥12 (excluding tax) and a usage ratio. It is a small subscription royalty on top of individual sales.
 
@@ -125,7 +125,7 @@ The OGQ date moved: an amendment notified on 4 November 2026 changes the payout 
 
 **If you are building a character business, do not start on Kakao.** Kakao's curated proposal review and multi-month launch queue make it the slowest path to first revenue, and the closed door to AI means the entire set has to be drawn. It is a later-door, not a first-door.
 
-**Do not ignore the 3.3 percent and the ¥495.** On a ¥120 LINE set that pays ¥42, the ¥495 transfer fee is about twelve sets. Request payouts when the balance is meaningful, not every month.
+**Do not ignore the 3.3 percent and the ¥495.** On a ¥190 LINE set that pays ¥66.50, the ¥495 transfer fee is about seven and a half sets. Request payouts when the balance is meaningful, not every month.
 
 ## The technical layer is the same everywhere
 
@@ -136,7 +136,7 @@ Whatever the store, the file requirements are what get a set rejected first. LIN
 ## Actionable Next Steps
 
 1. Decide by the AI rule first. If a generative model drew the art, cross Kakao off the list today and stop counting its review time.
-2. Price a set at the store price list before you generate: a ¥120 LINE set returns about ¥42, and a ₩1,500 OGQ AI-only set at General returns about ₩285. If that is not worth the work, the problem is the plan, not the store.
+2. Price a set at the store price list before you generate: a ¥190 LINE set returns about ¥66.50, and a ₩1,500 OGQ AI-only set at General returns about ₩285. If that is not worth the work, the problem is the plan, not the store.
 3. Declare honestly. OGQ's Human, Hybrid and AI-only choice sets your rate, and false labelling can claw back settlements. LINE's AI setting puts a badge on the page; skip it and LINE can still add the label itself.
 4. Keep the paper trail from the first prompt: tool and model names, the main prompts, and the reference sources. LINE may ask for prompts, and OGQ expects the record to be kept.
 5. Do the export and validation once. One set of 24 poses can be resized for both LINE and OGQ from the same artwork, and a failed file caught locally is a day saved in review.
